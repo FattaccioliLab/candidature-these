@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Évaluation pré-entretien — Thèse Émulsions doubles pressurisées</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --surface: #ffffff;
+      --border: #d0ccc3;
+      --border-focus: #1a1a2e;
+      --text: #1a1a2e;
+      --text-muted: #6b6760;
+      --accent: #c0392b;
+      --accent-light: #fdf0ee;
+      --tag-bg: #e8e5de;
+      --section-num: #c0392b;
+      --progress-bg: #e8e5de;
+      --progress-fill: #1a1a2e;
+      --btn-bg: #1a1a2e;
+      --btn-text: #f4f2ed;
+      --btn-hover: #c0392b;
+      --success-bg: #edf7ed;
+      --success-border: #4caf50;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 0 80px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--text);
+      color: var(--bg);
+      padding: 28px 40px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .site-header .lab-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+    .progress-bar {
+      flex: 1;
+      max-width: 340px;
+      height: 3px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .progress-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      opacity: 0.6;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--text);
+      color: var(--bg);
+      padding: 48px 40px 56px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 600;
+      line-height: 1.25;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 1px solid rgba(244,242,237,0.25);
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 660px;
+      opacity: 0.8;
+      font-weight: 300;
+    }
+    .hero-desc strong { font-weight: 500; opacity: 1; color: #fff; }
+
+    /* Main layout */
+    .main-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sections */
+    .form-section {
+      margin-top: 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Fields */
+    .field-group {
+      margin-bottom: 28px;
+    }
+    .field-group + .field-group { border-top: 1px solid var(--border); padding-top: 28px; }
+
+    label.field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    label.field-label .required {
+      color: var(--accent);
+      margin-left: 3px;
+      font-size: 13px;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 10px 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      resize: vertical;
+    }
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(26,26,46,0.08);
+    }
+    textarea { min-height: 120px; line-height: 1.6; }
+
+    /* Radio & checkbox groups */
+    .radio-group, .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radio-option, .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .radio-option:hover, .check-option:hover {
+      border-color: var(--border-focus);
+      background: var(--accent-light);
+    }
+    .radio-option input, .check-option input {
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+    }
+    .radio-option.selected, .check-option.checked {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .option-label {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* Conditional fields */
+    .conditional {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 3px 3px 0;
+    }
+    .conditional.visible { display: block; }
+    .conditional .field-group { margin-bottom: 16px; }
+    .conditional .field-group + .field-group { border-top: none; padding-top: 0; margin-top: 16px; }
+
+    /* Row layout */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+    /* Submit area */
+    .submit-area {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 2px solid var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .submit-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 500px;
+    }
+    .btn-submit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--btn-hover); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Success */
+    .success-banner {
+      display: none;
+      margin-top: 40px;
+      padding: 28px 32px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 4px;
+    }
+    .success-banner.visible { display: block; }
+    .success-banner h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2e7d32;
+    }
+    .success-banner p { font-size: 14px; color: #388e3c; line-height: 1.6; }
+
+    /* Error */
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 5px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .field-group.error input,
+    .field-group.error textarea {
+      border-color: var(--accent);
+    }
+    .field-group.error .error-msg { display: block; }
+
+    /* Formspree note */
+    .setup-note {
+      background: #fff9e6;
+      border: 1px solid #f0c040;
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: #7a5c00;
+      margin-top: 48px;
+      line-height: 1.6;
+    }
+    .setup-note code {
+      font-family: 'IBM Plex Mono', monospace;
+      background: rgba(0,0,0,0.07);
+      padding: 2px 5px;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="lab-id">Fattaccioli Lab — IPGG / ENS / Sorbonne</span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressLabel">0 / 6 sections</span>
+</header>
+
+<div class="hero">
+  <div class="hero-kicker">Candidature doctorale — Évaluation pré-entretien</div>
+  <h1>Émulsions doubles pressurisées pour la sélection, activation et transfection de cellules immunitaires en microfluidique</h1>
+  <div class="hero-meta">
+    <span class="hero-tag">Microfluidique</span>
+    <span class="hero-tag">Émulsions W/O/W</span>
+    <span class="hero-tag">Immunologie cellulaire</span>
+    <span class="hero-tag">IPGG · Paris</span>
+  </div>
+  <p class="hero-desc">Répondez à chaque question en <strong>5 à 10 lignes maximum</strong>. Une expérience bien décrite vaut mieux qu'une liste de techniques. Durée estimée : <strong>20–30 minutes</strong>.</p>
+</div>
+
+<div class="main-wrap">
+
+  <!-- SETUP NOTE — remove before deploying -->
+  <div class="setup-note" id="setupNote">
+    <strong>⚙ Configuration requise avant déploiement</strong><br>
+    Pour recevoir les réponses par e-mail, créez un compte gratuit sur <a href="https://formspree.io" target="_blank">formspree.io</a>, créez un formulaire et remplacez <code>YOUR_FORMSPREE_ID</code> dans la balise <code>&lt;form&gt;</code> par votre identifiant (ex. <code>xpzvkwrb</code>). Supprimez ensuite cette bannière.
+  </div>
+
+  <form id="candidateForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
+
+    <!-- ── SECTION 1 ── -->
+    <div class="form-section" data-section="1">
+      <div class="section-header">
+        <span class="section-num">01 —</span>
+        <span class="section-title">Informations générales</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" id="fg-nom">
+          <label class="field-label" for="nom">Prénom et nom <span class="required">*</span></label>
+          <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Marie Curie">
+          <span class="error-msg">Ce champ est requis.</span>
+        </div>
+        <div class="field-group" id="fg-email">
+          <label class="field-label" for="email">Adresse e-mail <span class="required">*</span></label>
+          <input type="text" id="email" name="email" autocomplete="email" placeholder="marie@univ.fr">
+          <span class="error-msg">Ce champ est requis.</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="etablissement">Établissement et formation en cours <span class="required">*</span></label>
+        <input type="text" id="etablissement" name="etablissement" placeholder="ex. ENS Lyon — Master Physique des systèmes complexes">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Avez-vous déjà effectué un stage de recherche en laboratoire ? <span class="required">*</span></label>
+        <div class="radio-group" id="rg-stage">
+          <label class="radio-option"><input type="radio" name="stage" value="oui_un"><span class="option-label">Oui, un stage</span></label>
+          <label class="radio-option"><input type="radio" name="stage" value="oui_plusieurs"><span class="option-label">Oui, plusieurs stages</span></label>
+          <label class="radio-option"><input type="radio" name="stage" value="non"><span class="option-label">Non</span></label>
+        </div>
+        <div class="conditional" id="cond-stage">
+          <div class="field-group">
+            <label class="field-label" for="detail_stage">Précisez le(s) laboratoire(s), le(s) sujet(s) et la durée</label>
+            <textarea id="detail_stage" name="detail_stage" rows="4" placeholder="ex. Stage M1 (4 mois) au LPS-ENS — synthèse de nanoparticules lipidiques, caractérisation par DLS et cryo-MET."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2 ── -->
+    <div class="form-section" data-section="2">
+      <div class="section-header">
+        <span class="section-num">02 —</span>
+        <span class="section-title">Émulsions et systèmes dispersés</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Avez-vous formulé des émulsions w/o avec des gouttes submicroniques, ou plus largement travaillé sur des systèmes dispersés (mousses, suspensions, liposomes) ? <span class="required">*</span></label>
+        <div class="radio-group" id="rg-emulsion">
+          <label class="radio-option"><input type="radio" name="emulsion" value="wo_submicron"><span class="option-label">Oui — émulsions w/o submicroniques</span></label>
+          <label class="radio-option"><input type="radio" name="emulsion" value="autre_disperse"><span class="option-label">Oui — autre système dispersé</span></label>
+          <label class="radio-option"><input type="radio" name="emulsion" value="non"><span class="option-label">Non</span></label>
+        </div>
+        <div class="conditional" id="cond-emulsion">
+          <div class="field-group">
+            <label class="field-label" for="detail_emulsion">Décrivez le système, le contexte, les techniques de caractérisation utilisées, et les paramètres que vous avez effectivement <em>optimisés</em> — pas seulement utilisés.</label>
+            <p class="field-hint">ex. DLS, tensiométrie, rhéologie, microscopie optique, granulométrie laser…</p>
+            <textarea id="detail_emulsion" name="detail_emulsion" rows="6"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 3 ── -->
+    <div class="form-section" data-section="3">
+      <div class="section-header">
+        <span class="section-num">03 —</span>
+        <span class="section-title">Culture cellulaire</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Avez-vous pratiqué la culture cellulaire en conditions stériles (cellules de mammifère) ? <span class="required">*</span></label>
+        <div class="radio-group" id="rg-culture">
+          <label class="radio-option"><input type="radio" name="culture" value="primaires"><span class="option-label">Oui — cellules primaires</span></label>
+          <label class="radio-option"><input type="radio" name="culture" value="lignees"><span class="option-label">Oui — lignées cellulaires uniquement</span></label>
+          <label class="radio-option"><input type="radio" name="culture" value="non"><span class="option-label">Non</span></label>
+        </div>
+        <div class="conditional" id="cond-culture">
+          <div class="field-group">
+            <label class="field-label" for="detail_culture">Précisez les types cellulaires manipulés, et décrivez une expérience conduite de façon autonome — du plan expérimental au traitement des résultats.</label>
+            <textarea id="detail_culture" name="detail_culture" rows="6"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Techniques associées maîtrisées :</label>
+            <div class="check-group">
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="transfection"><span class="option-label">Transfection (virale ou non-virale)</span></label>
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="cytometrie"><span class="option-label">Cytométrie en flux</span></label>
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="tri_cellulaire"><span class="option-label">Tri cellulaire (FACS ou microfluidique)</span></label>
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="immunomarquage"><span class="option-label">Immunomarquage / immunofluorescence</span></label>
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="western_elisa"><span class="option-label">Western blot / ELISA</span></label>
+              <label class="check-option"><input type="checkbox" name="techniques_cell" value="aucune"><span class="option-label">Aucune des précédentes</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 4 ── -->
+    <div class="form-section" data-section="4">
+      <div class="section-header">
+        <span class="section-num">04 —</span>
+        <span class="section-title">Microfluidique et microscopie</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Avez-vous utilisé des dispositifs microfluidiques dans un contexte expérimental ? <span class="required">*</span></label>
+        <div class="radio-group" id="rg-mf">
+          <label class="radio-option"><input type="radio" name="microfluidique" value="fabrique_utilise"><span class="option-label">Oui — j'ai fabriqué et utilisé des dispositifs</span></label>
+          <label class="radio-option"><input type="radio" name="microfluidique" value="utilise_seul"><span class="option-label">Oui — j'ai utilisé des dispositifs existants</span></label>
+          <label class="radio-option"><input type="radio" name="microfluidique" value="non"><span class="option-label">Non</span></label>
+        </div>
+        <div class="conditional" id="cond-mf">
+          <div class="field-group">
+            <label class="field-label" for="detail_mf">Décrivez le dispositif (matériau, géométrie), la grandeur physique mesurée, et le traitement des données (logiciel, script, pipeline).</label>
+            <textarea id="detail_mf" name="detail_mf" rows="6"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Avez-vous utilisé un microscope à fluorescence dans un contexte quantitatif ? <span class="required">*</span></label>
+        <div class="radio-group" id="rg-microscope">
+          <label class="radio-option"><input type="radio" name="microscope" value="oui"><span class="option-label">Oui</span></label>
+          <label class="radio-option"><input type="radio" name="microscope" value="non"><span class="option-label">Non</span></label>
+        </div>
+        <div class="conditional" id="cond-microscope">
+          <div class="field-group">
+            <label class="field-label" for="detail_microscope">Précisez le type de montage et ce que vous avez quantifié.</label>
+            <textarea id="detail_microscope" name="detail_microscope" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 5 ── -->
+    <div class="form-section" data-section="5">
+      <div class="section-header">
+        <span class="section-num">05 —</span>
+        <span class="section-title">Outils numériques</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Niveau en Python <span class="required">*</span></label>
+        <div class="radio-group" id="rg-python">
+          <label class="radio-option"><input type="radio" name="python_niveau" value="debutant"><span class="option-label">Débutant — tutoriels, scripts simples</span></label>
+          <label class="radio-option"><input type="radio" name="python_niveau" value="intermediaire"><span class="option-label">Intermédiaire — scripts autonomes, bibliothèques scientifiques</span></label>
+          <label class="radio-option"><input type="radio" name="python_niveau" value="avance"><span class="option-label">Avancé — pipelines, classes, optimisation</span></label>
+          <label class="radio-option"><input type="radio" name="python_niveau" value="non"><span class="option-label">Je n'utilise pas Python</span></label>
+        </div>
+        <div class="conditional" id="cond-python">
+          <div class="field-group">
+            <label class="field-label" for="detail_python">Décrivez un script que vous avez écrit seul, sans aide. Précisez les bibliothèques utilisées.</label>
+            <p class="field-hint">numpy, scipy, pandas, scikit-image, trackpy, matplotlib, OpenCV…</p>
+            <textarea id="detail_python" name="detail_python" rows="5"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Usage de Git / GitHub <span class="required">*</span></label>
+        <div class="radio-group" id="rg-git">
+          <label class="radio-option"><input type="radio" name="git_niveau" value="non"><span class="option-label">Je n'utilise pas Git</span></label>
+          <label class="radio-option"><input type="radio" name="git_niveau" value="basique"><span class="option-label">Basique — clone, commit, push</span></label>
+          <label class="radio-option"><input type="radio" name="git_niveau" value="structure"><span class="option-label">Structuré — branches, issues, README documenté</span></label>
+          <label class="radio-option"><input type="radio" name="git_niveau" value="avance"><span class="option-label">Avancé — CI/CD, GitHub Actions, dépôts publics</span></label>
+        </div>
+        <div class="conditional" id="cond-git">
+          <div class="field-group">
+            <label class="field-label" for="depot_url">Lien vers un dépôt public (optionnel)</label>
+            <input type="url" id="depot_url" name="depot_url" placeholder="https://github.com/…">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="usage_ia">Usage de l'IA générative <span class="required">*</span></label>
+        <p class="field-hint">Décrivez un exemple concret d'intégration dans votre flux de travail, et votre pratique de vérification des sorties.</p>
+        <textarea id="usage_ia" name="usage_ia" rows="5"></textarea>
+      </div>
+    </div>
+
+    <!-- ── SECTION 6 ── -->
+    <div class="form-section" data-section="6">
+      <div class="section-header">
+        <span class="section-num">06 —</span>
+        <span class="section-title">Motivation</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="motivation_hybridite">Ce projet se situe à l'interface entre physico-chimie des émulsions, microfluidique et immunologie cellulaire. Qu'est-ce qui vous attire dans cette hybridité — et pas dans un projet de biologie cellulaire ou de microfluidique « pure » ? <span class="required">*</span></label>
+        <textarea id="motivation_hybridite" name="motivation_hybridite" rows="7"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="point_faible">Y a-t-il un aspect du sujet sur lequel vous vous sentez particulièrement peu préparé ? Comment envisagez-vous de le combler ? <span class="required">*</span></label>
+        <textarea id="point_faible" name="point_faible" rows="6"></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <p class="submit-note">En soumettant ce formulaire, vous acceptez que vos réponses soient utilisées dans le cadre de l'évaluation de votre candidature pour cette thèse.</p>
+      <button type="submit" class="btn-submit" id="submitBtn">Envoyer ma candidature →</button>
+    </div>
+
+    <div class="success-banner" id="successBanner">
+      <h3>✓ Formulaire envoyé</h3>
+      <p>Vos réponses ont bien été transmises. Vous recevrez une confirmation par e-mail. Nous vous contacterons prochainement pour les modalités de l'entretien.</p>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  // ── Conditional field logic ──
+  const conditionals = [
+    { radio: 'stage',          values: ['oui_un','oui_plusieurs'], target: 'cond-stage' },
+    { radio: 'emulsion',       values: ['wo_submicron','autre_disperse'], target: 'cond-emulsion' },
+    { radio: 'culture',        values: ['primaires','lignees'], target: 'cond-culture' },
+    { radio: 'microfluidique', values: ['fabrique_utilise','utilise_seul'], target: 'cond-mf' },
+    { radio: 'microscope',     values: ['oui'], target: 'cond-microscope' },
+    { radio: 'python_niveau',  values: ['intermediaire','avance'], target: 'cond-python' },
+    { radio: 'git_niveau',     values: ['structure','avance'], target: 'cond-git' },
+  ];
+
+  conditionals.forEach(({ radio, values, target }) => {
+    document.querySelectorAll(`input[name="${radio}"]`).forEach(input => {
+      input.addEventListener('change', () => {
+        const el = document.getElementById(target);
+        el.classList.toggle('visible', values.includes(input.value));
+        updateProgress();
+      });
+    });
+  });
+
+  // ── Radio / checkbox visual state ──
+  document.querySelectorAll('.radio-option input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(i => {
+        i.closest('.radio-option').classList.remove('selected');
+      });
+      input.closest('.radio-option').classList.add('selected');
+    });
+  });
+
+  document.querySelectorAll('.check-option input[type="checkbox"]').forEach(input => {
+    input.addEventListener('change', () => {
+      input.closest('.check-option').classList.toggle('checked', input.checked);
+    });
+  });
+
+  // ── Progress bar ──
+  function updateProgress() {
+    const sections = document.querySelectorAll('.form-section');
+    let filled = 0;
+    sections.forEach(sec => {
+      const radios = sec.querySelectorAll('input[type="radio"]');
+      const texts = sec.querySelectorAll('input[type="text"], textarea');
+      let hasSomething = false;
+      radios.forEach(r => { if (r.checked) hasSomething = true; });
+      texts.forEach(t => { if (t.value.trim()) hasSomething = true; });
+      if (hasSomething) filled++;
+    });
+    const pct = Math.round((filled / sections.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = filled + ' / ' + sections.length + ' sections';
+  }
+
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  // ── Form submission (Formspree) ──
+  const form = document.getElementById('candidateForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Basic validation
+    let valid = true;
+    ['nom','email','etablissement'].forEach(id => {
+      const fg = document.getElementById('fg-' + id) || document.querySelector(`[id="fg-${id}"]`);
+      const input = document.getElementById(id);
+      if (input && !input.value.trim()) {
+        valid = false;
+        input.closest('.field-group').classList.add('error');
+      } else if (input) {
+        input.closest('.field-group').classList.remove('error');
+      }
+    });
+
+    if (!valid) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('successBanner').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Envoyer ma candidature →';
+        alert('Une erreur est survenue. Veuillez réessayer ou contacter directement le laboratoire.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma candidature →';
+      alert('Problème réseau. Vérifiez votre connexion et réessayez.');
+    }
+  });
+
+  // Clear input errors on type
+  document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+    el.addEventListener('input', () => el.closest('.field-group').classList.remove('error'));
+  });
+</script>
+</body>
+</html>
